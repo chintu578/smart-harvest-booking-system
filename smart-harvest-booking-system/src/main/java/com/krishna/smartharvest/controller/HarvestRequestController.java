@@ -29,7 +29,7 @@ public class HarvestRequestController {
     
 
    @PostMapping
-   public HarvestRequest addHarvestRequest(HarvestRequest harvestRequest){
+   public HarvestRequest addHarvestRequest(@RequestBody HarvestRequest harvestRequest){
     return harvestRequestRepository.save(harvestRequest);
 }
 @GetMapping("/{id}")
@@ -46,7 +46,8 @@ public HarvestRequest getHarvestRequestById(@PathVariable("id") Integer id){
                 harvestRequestRepository.findById(id).orElse(null);
 
         if (request != null) {
-            request.setFarmer_id(updatedRequest.getFarmer_id());
+            request.setFarmer(updatedRequest.getFarmer());
+            request.setMachine(updatedRequest.getMachine());
             request.setField_area(updatedRequest.getField_area());
             request.setSoil_type(updatedRequest.getSoil_type());
             request.setCrop_type(updatedRequest.getCrop_type());

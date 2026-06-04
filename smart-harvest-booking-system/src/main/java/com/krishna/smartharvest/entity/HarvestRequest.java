@@ -1,11 +1,14 @@
 package com.krishna.smartharvest.entity;
 
 import java.time.LocalDate;
-
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
@@ -16,7 +19,13 @@ public class HarvestRequest {
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   private int request_id;
   
-  private int farmer_id;
+  @ManyToOne
+ @JoinColumn(name = "farmer_id")
+ private Farmer farmer;
+
+  @ManyToOne
+  @JoinColumn(name = "machine_id")
+  private Machine machine;
   private float field_area;
   private String soil_type;
   private String crop_type;
@@ -26,8 +35,9 @@ public class HarvestRequest {
   public HarvestRequest(){
 
   }
-  public HarvestRequest(int farmer_id,float field_area,String soil_type,String crop_type,LocalDate harvest_date,String location,String status){
-       this.farmer_id=farmer_id;
+  public HarvestRequest(Farmer farmer,Machine machine,float field_area,String soil_type,String crop_type,LocalDate harvest_date,String location,String status){
+       this.farmer=farmer;
+       this.machine = machine;
        this.field_area=field_area;
        this.soil_type=soil_type;
        this.crop_type=crop_type;
@@ -41,12 +51,21 @@ public class HarvestRequest {
   public void setRequest_id(int request_id) {
     this.request_id = request_id;
   }
-  public int getFarmer_id() {
-    return farmer_id;
-  }
-  public void setFarmer_id(int farmer_id) {
-    this.farmer_id = farmer_id;
-  }
+  public Farmer getFarmer() {
+    return farmer;
+}
+
+public void setFarmer(Farmer farmer) {
+    this.farmer = farmer;
+}
+
+public Machine getMachine() {
+    return machine;
+}
+
+public void setMachine(Machine machine) {
+    this.machine = machine;
+}
   public float getField_area() {
     return field_area;
   }
